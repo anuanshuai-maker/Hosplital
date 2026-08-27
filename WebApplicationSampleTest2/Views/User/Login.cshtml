@@ -1,0 +1,110 @@
+﻿@model WebApplicationSampleTest2.Models.Login
+@using WebApplicationSampleTest2.Models
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_BlankLayout.cshtml";
+}
+
+<div class="account-pages my-5 pt-sm-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6 col-xl-5">
+
+                @* ERROR MESSAGE *@
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger text-center mb-3">
+                        @ViewBag.Error
+                    </div>
+                }
+
+                <div class="card overflow-hidden">
+                    <div class="bg-primary bg-soft">
+                        <div class="row">
+                            <div class="col-7">
+                                <div class="text-primary p-4">
+                                    <h5 class="text-primary">Welcome Back to Hospital System</h5>
+                                    <p>Sign in to continue</p>
+                                </div>
+                            </div>
+                            <div class="col-5 align-self-end">
+                                <img src="~/assets/images/profile-img.png" alt="" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-body pt-0">
+                        <div class="auth-logo">
+                            <a class="auth-logo-light">
+                                <div class="avatar-md profile-user-wid mb-4">
+                                    <span class="avatar-title rounded-circle bg-light">
+                                        <img src="~/assets/images/logo-light.svg" alt="" class="rounded-circle" height="34">
+                                    </span>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="p-2">
+                            <form asp-action="LoginClick"
+                                  asp-controller="User"
+                                  method="post"
+                                  class="form-horizontal">
+
+                                @Html.AntiForgeryToken()
+
+                                <!-- USERNAME -->
+                                <div class="mb-3">
+                                    <label class="form-label">Username</label>
+                                    <input type="text"
+                                           asp-for="username"
+                                           id="username"
+                                           class="form-control"
+                                           placeholder="Enter username"
+                                           autocomplete="off" />
+                                </div>
+
+                                <!-- PASSWORD -->
+                                <div class="mb-3">
+                                    <label class="form-label">Password</label>
+                                    <div class="input-group auth-pass-inputgroup">
+                                        <input type="password"
+                                               asp-for="password"
+                                               class="form-control"
+                                               placeholder="Enter password" />
+                                        <button class="btn btn-light" type="button">
+                                            <i class="mdi mdi-eye-outline"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <p class="text-muted small mb-2">
+                                    Your hospital is automatically selected from your account.
+                                </p>
+
+                                <div class="mt-3 d-grid">
+                                    <button type="submit"
+                                            class="btn btn-primary waves-effect waves-light">
+                                        Log In
+                                    </button>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 text-center">
+                    <p>
+                        © <script>document.write(new Date().getFullYear())</script>
+                        Hospital Management System
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/assets/libs/jquery/jquery.min.js"></script>
+}
